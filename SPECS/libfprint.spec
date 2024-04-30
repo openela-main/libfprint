@@ -1,6 +1,6 @@
 Name:           libfprint
 
-Version:        1.94.5
+Version:        1.94.6
 Release:        1%{?dist}
 Summary:        Toolkit for fingerprint scanner
 
@@ -44,7 +44,7 @@ developing applications that use %{name}.
 
 %build
 # Include the virtual image driver for integration tests
-%meson -Dgtk-examples=false -Ddrivers=all -Dudev_hwdb=disabled
+%meson -Dgtk-examples=false -Ddrivers=all -Dudev_hwdb=disabled -Dinstalled-tests=false
 %meson_build
 
 %install
@@ -71,6 +71,10 @@ developing applications that use %{name}.
 %{_datadir}/gtk-doc/html/libfprint-2/
 
 %changelog
+* Mon Jan 29 2024 Kate Hsuan <hpa@redhat.com> - 1.94.6-1
+- Update to 1.94.6
+  Resolves: RHEL-19611
+
 * Mon Dec 19 2022 Bastien Nocera <bnocera@redhat.com> - 1.94.5-1
 - Update to 1.94.5
 Resolves: rhbz#2148088
